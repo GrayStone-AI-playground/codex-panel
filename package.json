@@ -1,0 +1,29 @@
+{
+  "name": "codex-panel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:integration": "node --test integration/*.test.mjs",
+    "test:all": "npm test && npm run test:integration",
+    "test:questions": "node --test experiments/questions.test.mjs",
+    "test:uploads": "node --test experiments/uploads.test.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "schema": "codex app-server generate-ts --out ./generated/app-server"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "dompurify": "3.4.14",
+    "marked": "18.0.11",
+    "mermaid": "12.4.1",
+    "node-pty": "^1.1.0",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "playwright": "1.57.0"
+  }
+}

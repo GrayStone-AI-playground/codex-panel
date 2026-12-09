@@ -1,0 +1,9 @@
+{
+  "fixtureSchemaVersion": 1,
+  "recordedAgainst": { "codexCliVersion": "0.160.1", "appServerVersion": "0.160.1", "protocolVersion": "v2", "createdAt": "2026-10-06" },
+  "source": "Synthetic 3000x2 PNGs padded to 25 MiB each; real isolated daemon, local fake Responses endpoint, no model tokens. Tests 500 MiB / 20 attachments, localImage ingestion, resizing, and history after original deletion.",
+  "model": "gpt-5.4",
+  "imageCount": 20,
+  "fileBytes": 26214400,
+  "finalText": "Synthetic images received."
+}

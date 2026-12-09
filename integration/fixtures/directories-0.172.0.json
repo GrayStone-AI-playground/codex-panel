@@ -1,0 +1,26 @@
+{
+  "fixtureSchemaVersion": 1,
+  "recordedAgainst": {
+    "codexCliVersion": "0.172.0",
+    "appServerVersion": "0.172.0",
+    "protocolVersion": "v2",
+    "createdAt": "2026-11-25"
+  },
+  "source": "Synthetic fs/readDirectory entries. Shape verified with a read-only local Codex 0.172.0 root listing. Browser tests retain the older session fixture; no model calls.",
+  "directories": {
+    "/": [
+      { "fileName": "home", "isDirectory": true, "isFile": false },
+      { "fileName": "mnt", "isDirectory": true, "isFile": false },
+      { "fileName": ".hidden", "isDirectory": true, "isFile": false },
+      { "fileName": "notes.txt", "isDirectory": false, "isFile": true }
+    ],
+    "/home/": [
+      { "fileName": "sample user", "isDirectory": true, "isFile": false },
+      { "fileName": "other", "isDirectory": true, "isFile": false }
+    ],
+    "/home/sample user/": [
+      { "fileName": "项目", "isDirectory": true, "isFile": false }
+    ],
+    "/home/sample user/项目/": []
+  }
+}

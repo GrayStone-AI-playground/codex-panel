@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { chromium } from 'playwright';
+import { FakeCodexAppServer } from './helpers/fake-app-server.mjs';
+import { startPanel, stopPanel } from './helpers/panel-harness.mjs';
+
+const fixture = JSON.parse(await readFile(new URL('./fixtures/codex-app-server-0.153.2.json', import.meta.url)));
+const rendering = JSON.parse(await readFile(new URL('./fixtures/rendering-0.163.0.json', import.meta.url)));
+assert.equal(rendering.recordedAgainst.appServerVersion, '0.163.0');
+assert.equal(rendering.fixtureSchemaVersion, 1);
+
+test('filesystem links copy paths without navigation on desktop/mobile, live updates and reload', { timeout: 30000 }, async (t) => {
+  const directory = await mkdtemp(path.join(tmpdir(), 'panel-rendering-'));
+  const fakeServers = fixture.hosts.map(host => new FakeCodexAppServer(fixture, host));
+  let panel, browser;
+  t.after(async () => {
+    await browser?.close(); await stopPanel(panel);
+    await Promise.all(fakeServers.map(server => server.close()));
+    await rm(directory, { recursive: true, force: true });
+  });
+  await Promise.all(fakeServers.map(server => server.listen()));
+  panel = await startPanel({ fixture, fakeServers, directory });
+  browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
+  const page = await context.newPage();
+  page.setDefaultTimeout(5000);
+  const errors = [], requests = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => requests.push(request.url()));
+  const server = fakeServers[0], host = fixture.hosts[0];
+  const url = `${panel.url}/?${new URLSearchParams({ host: host.id, workspace: host.defaultCwd, thread: host.thread.id })}`;
+  await page.goto(url);
+  await page.waitForFunction(() => !document.querySelector('#renameThread').disabled);
+  await page.locator('#prompt').fill('Keep this draft');
+  const item = { type: 'agentMessage', id: 'file-link-reply', text: rendering.text + `\n\n[Same-origin file](${panel.url}/mnt/same.stl)` };
+  const turn = { id: 'file-link-turn', status: 'completed', items: [item] };
+  server.hostFixture.history.initialNewestFirst.unshift(turn);
+  server.broadcast('item/completed', { threadId: host.thread.id, turnId: turn.id, item });
+  const copy = page.getByRole('button', { name: `Copy path: ${rendering.path}`, exact: true });
+  await copy.waitFor();
+  assert.equal(await copy.textContent(), 'STL part');
+  assert.equal(await copy.evaluate(el => getComputedStyle(el).textDecorationLine), 'underline');
+  await copy.scrollIntoViewIfNeeded();
+  const beforeClick = await copy.boundingBox();
+  assert.equal(await page.getByRole('link', { name: 'STL part', exact: true }).count(), 0);
+  await copy.click();
+  assert.equal(await context.pages().length, 1);
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), rendering.path);
+  await page.getByRole('status').filter({ hasText: 'Path copied' }).waitFor();
+  assert.deepEqual(await copy.boundingBox(), beforeClick, 'copy feedback must not shift the link');
+  assert.equal(await copy.textContent(), 'STL part');
+  await page.locator('.file-copy-notice').waitFor({ state: 'hidden' });
+  await copy.focus();
+  await page.keyboard.press('Enter');
+  await page.getByRole('status').filter({ hasText: 'Path copied' }).waitFor();
+  for (const copied of ['/home/user/My Project/main.py', '/tmp/part two.stl', 'src/app.js', 'C:/Projects/part.stl', '/mnt/same.stl']) {
+    await page.getByRole('button', { name: `Copy path: ${copied}`, exact: true }).click();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), copied);
+  }
+  assert.equal(page.url(), url);
+  assert.equal(await page.locator('#prompt').inputValue(), 'Keep this draft');
+  assert.equal(await page.getByRole('link', { name: 'External', exact: true }).getAttribute('target'), '_blank');
+  assert.equal(await page.getByRole('link', { name: 'Panel home', exact: true }).getAttribute('href'), '/');
+  assert.equal(await page.getByRole('link', { name: 'Anchor', exact: true }).getAttribute('href'), '#example');
+  assert.equal(await page.locator('a[href^="javascript:"]').count(), 0);
+  // Source remains available even with the optional rendered diagram view.
+  assert.match(await page.locator('code.language-mermaid').textContent(), /flowchart LR/);
+  assert.match(await page.locator('code.language-python').textContent(), /print/);
+  await page.reload();
+  await copy.waitFor();
+  assert.equal(await page.locator('#prompt').inputValue(), 'Keep this draft');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await copy.click();
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), rendering.path);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await page.screenshot({ path: '/tmp/codex-panel-file-links-mobile.png', animations: 'disabled' });
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => { throw new Error('Denied'); } } });
+    document.execCommand = () => false;
+  });
+  await copy.click();
+  await page.locator('.file-copy-fallback').waitFor();
+  assert.equal(await copy.textContent(), 'STL part');
+  assert.match(await page.locator('.file-copy-notice').textContent(), /Could not copy/);
+  assert.equal(await page.locator('.file-copy-fallback').textContent(), rendering.path);
+  assert.equal(await page.evaluate(() => window.getSelection().toString()), rendering.path);
+  assert.equal(page.url(), url);
+  assert.equal(requests.some(target => /\/mnt\/|\/home\/user\//.test(new URL(target).pathname)), false, 'copying must not request file URLs');
+  assert.deepEqual(errors, []);
+});

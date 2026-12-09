@@ -1,0 +1,20 @@
+[Unit]
+Description=Managed Codex App Server
+After=network.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=forking
+WorkingDirectory=%h
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=CODEX_HOME=%h/.codex
+ExecStartPre=%h/.local/bin/codex app-server daemon stop
+ExecStart=%h/.local/bin/codex app-server daemon start
+ExecStop=%h/.local/bin/codex app-server daemon stop
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
+Alias=codex-app-server.service

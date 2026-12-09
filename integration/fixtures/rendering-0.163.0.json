@@ -1,0 +1,12 @@
+{
+  "fixtureSchemaVersion": 1,
+  "recordedAgainst": {
+    "codexCliVersion": "0.163.0",
+    "appServerVersion": "0.163.0",
+    "protocolVersion": "v2",
+    "createdAt": "2026-10-16"
+  },
+  "source": "Synthetic agentMessage.text checked against generated 0.163.0 ThreadItem types. File-link regression uses a synthetic nested STL path; Markdown language fences are text, not a diagram RPC. No model is called.",
+  "path": "/mnt/shared/projects/sample-part/cad/fixtures/test-print.stl",
+  "text": "[STL part](/mnt/shared/projects/sample-part/cad/fixtures/test-print.stl)\n\n[Source file](</home/user/My Project/main.py:42:3>)\n\n[File URL](file:///tmp/part%20two.stl)\n\n[Relative source](src/app.js#L12)\n\n[Windows source](C:/Projects/part.stl)\n\n[External](https://example.test/guide) [Panel home](/) [Anchor](#example)\n\n[Unsafe](javascript:alert%281%29)\n\n```mermaid\nflowchart LR\n  A[Input] --> B[Output]\n```\n\n```python\nprint('hello')\n```"
+}

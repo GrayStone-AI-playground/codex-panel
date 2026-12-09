@@ -1,0 +1,10 @@
+{
+  "fixtureSchemaVersion": 1,
+  "recordedAgainst": { "codexCliVersion": "0.163.0", "appServerVersion": "0.163.0", "protocolVersion": "v2", "createdAt": "2026-12-05" },
+  "source": "Synthetic agentMessage.text using the same v2 type as rendering-0.163.0.json. Added 2026-12-05; no model calls or new diagram protocol fields.",
+  "wide": "flowchart LR\nA[Receive request] --> B[Validate input] --> C[Select host] --> D[Find session] --> E[Load conversation] --> F[Read source] --> G[Parse diagram] --> H[Build layout] --> I[Place labels] --> J[Draw arrows] --> K[Show preview] --> L[Review result] --> M[Finish]",
+  "sequence": "sequenceDiagram\nAlice->>Bob: Hello\nBob-->>Alice: Hi",
+  "invalid": "flowchart LR\nA[Unfinished",
+  "unsafe": "%%{init: {\"securityLevel\": \"loose\"}}%%\nflowchart LR\nA[Safe label] --> B[Another label]\nclick A href \"javascript:alert(1)\"",
+  "ascii": "+--------+       +--------+\n| Input  | ----> | Output |\n+--------+       +--------+"
+}

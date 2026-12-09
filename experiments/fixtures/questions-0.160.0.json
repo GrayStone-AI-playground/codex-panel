@@ -1,0 +1,32 @@
+{
+  "fixtureSchemaVersion": 1,
+  "recordedAgainst": {
+    "codexCliVersion": "0.160.0",
+    "appServerVersion": "0.160.0",
+    "protocolVersion": "v2",
+    "createdAt": "2026-10-03"
+  },
+  "source": "Synthetic Responses SSE replies exercised against the real Codex 0.160.0 App Server. No external model is called. Experimental flags are enabled only in the isolated test process.",
+  "model": "gpt-5.4",
+  "questionTool": {
+    "name": "request_user_input",
+    "arguments": {
+      "questions": [{
+        "id": "color",
+        "header": "Color",
+        "question": "Which color?",
+        "options": [
+          { "label": "Blue", "description": "Blue option" },
+          { "label": "Green", "description": "Green option" }
+        ]
+      }]
+    }
+  },
+  "asyncTool": {
+    "name": "send_message_to_user_async",
+    "arguments": { "message": "Which color? I will continue while you answer." }
+  },
+  "answer": { "answers": { "color": { "answers": ["Blue"] } } },
+  "replyText": "> Which color?\n\nBlue",
+  "finalText": "The synthetic model has finished."
+}

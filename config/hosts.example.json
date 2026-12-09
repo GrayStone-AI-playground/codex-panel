@@ -1,0 +1,9 @@
+{
+  "hosts": [
+    {
+      "id": "local",
+      "label": "Local",
+      "transport": "proxy"
+    }
+  ]
+}

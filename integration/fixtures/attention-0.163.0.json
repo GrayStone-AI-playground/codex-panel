@@ -1,0 +1,8 @@
+{
+  "fixtureSchemaVersion": 1,
+  "recordedAgainst": { "codexCliVersion": "0.163.0", "appServerVersion": "0.163.0", "protocolVersion": "v2", "createdAt": "2026-10-18" },
+  "source": "Synthetic sidebar status and completion events; ThreadStatus/ThreadActiveFlag checked against locally generated 0.163.0 types. No model calls. Baseline session/list/history traffic uses the separately versioned 0.153.2 fixture.",
+  "working": { "type": "active", "activeFlags": [] },
+  "waiting": { "type": "active", "activeFlags": ["waitingOnUserInput"] },
+  "idle": { "type": "idle" }
+}

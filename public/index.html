@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Codex Panel</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <header class="brand-row">
+          <div class="brand-lockup">
+            <span class="brand-mark" aria-hidden="true">C</span>
+            <div>
+              <div class="brand">Codex Panel</div>
+              <div class="muted small">Codex sessions</div>
+            </div>
+          </div>
+          <div class="brand-actions">
+            <a class="app-server-toggle" id="manageLink" href="/manage">
+              <span class="status-dot" id="manageDot" aria-hidden="true"></span>
+              <span>Manage</span>
+            </a>
+            <button class="icon-button mobile-only" id="closeSidebar" type="button" aria-label="Close sidebar">×</button>
+          </div>
+        </header>
+
+        <div class="sidebar-actions">
+          <button class="primary new-session" id="newThread" type="button"><span aria-hidden="true">＋</span> New session</button>
+          <a class="view-button" href="/tui">Open TUI</a>
+        </div>
+
+        <label class="field-label" for="hostSelect">Machine</label>
+        <div class="host-row">
+          <select id="hostSelect" aria-label="Codex host"></select>
+          <span class="status-dot" id="hostDot" aria-hidden="true"></span>
+        </div>
+        <div class="muted small" id="hostStatus">Connecting…</div>
+
+        <div class="section-heading">
+          <label class="field-label" for="workspaceInput">Workspace</label>
+          <span class="muted small" id="workspaceStatus">Choose a folder.</span>
+        </div>
+        <div class="workspace-row workspace-control">
+          <input id="workspaceInput" list="workspaceOptions" placeholder="All workspaces" aria-label="Workspace folder">
+          <datalist id="workspaceOptions"></datalist>
+          <button id="allWorkspaces" type="button" aria-label="Show all workspaces" title="Clear filter · All workspaces">×</button>
+          <button id="browseWorkspaces" type="button" aria-label="Browse workspaces" title="Browse workspaces" aria-haspopup="dialog">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z"/></svg>
+          </button>
+        </div>
+
+        <details class="saved-sessions" id="savedSessions">
+          <summary>Saved sessions <span id="savedSessionCount">0</span></summary>
+          <nav id="savedSessionList" aria-label="Saved sessions"></nav>
+        </details>
+
+        <div class="thread-section-label">
+          <span class="field-label">Sessions</span>
+          <span class="muted small" id="threadScope">current workspace</span>
+          <label class="archive-filter"><input id="showArchived" type="checkbox"> Archived</label>
+        </div>
+        <div class="thread-tools">
+          <div class="session-search">
+            <input id="threadSearch" type="search" placeholder="Search sessions" aria-label="Search sessions">
+            <button id="clearThreadSearch" type="button" aria-label="Clear session search" title="Clear session search" hidden>×</button>
+          </div>
+          <button class="icon-button" id="refreshThreads" type="button" title="Refresh threads" aria-label="Refresh threads">↻</button>
+        </div>
+        <nav class="thread-list" id="threadList" aria-label="Threads"></nav>
+      </aside>
+      <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close sidebar" tabindex="-1"></button>
+
+      <main class="main">
+        <header class="chat-header">
+          <button class="icon-button mobile-only" id="openSidebar" type="button" aria-label="Open sidebar">☰</button>
+          <div class="chat-heading" id="sessionSettings" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Session title and path settings" title="Session settings">
+            <h1 id="threadTitle">Choose or start a thread</h1>
+            <div class="muted small" id="threadMeta">The daemon owns the runtime settings.</div>
+          </div>
+          <div class="chat-statuses">
+            <span class="session-status" id="sessionStatus" hidden><span aria-hidden="true"></span>Working</span>
+            <span class="model-badge" id="modelBadge">daemon default</span>
+          </div>
+        </header>
+
+        <div class="notice" id="notice" hidden></div>
+        <section class="requests" id="requests" aria-live="assertive"></section>
+        <section class="conversation" id="conversation" aria-live="polite">
+          <div class="empty-state">
+            <span class="empty-mark" aria-hidden="true">C</span>
+            <h2>What do you want to build?</h2>
+            <p>Continue a session from the left, or start a new one in the current workspace.</p>
+          </div>
+        </section>
+
+        <footer class="composer-wrap">
+          <form class="composer" id="composer">
+            <div id="attachments" class="attachments" aria-label="Attached images" hidden></div>
+            <p id="uploadPolicy" class="muted small" hidden>Up to 20 images / 500 MB. Originals stay on the selected host for up to 30 days; older uploads rotate out when storage fills. Codex receives this storage note too.</p>
+            <a id="uploadDiskWarning" class="small" href="/manage" target="_blank" rel="noopener noreferrer" hidden></a>
+            <input id="imageFiles" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+            <div class="slash-menu" id="slashMenu" role="listbox" aria-label="Slash commands" hidden></div>
+            <textarea id="prompt" rows="3" placeholder="Ask Codex to work on this machine…" aria-label="Message Codex"></textarea>
+            <div class="composer-actions">
+              <span class="muted small" id="draftStatus">Ctrl/Cmd+Enter sends · Enter adds a line</span>
+              <div class="button-row">
+                <button class="secondary" id="attachImage" type="button" aria-label="Attach images" title="Attach images · paste or drop also works" disabled>＋</button>
+                <button class="secondary" id="interrupt" type="button" disabled>Interrupt</button>
+                <button class="primary" id="send" type="submit">Send</button>
+              </div>
+            </div>
+          </form>
+        </footer>
+      </main>
+    </div>
+    <dialog class="workspace-dialog" id="workspaceDialog" aria-labelledby="workspaceDialogTitle">
+      <div class="workspace-dialog-heading">
+        <h2 id="workspaceDialogTitle">Choose a workspace</h2>
+        <button class="secondary" id="closeWorkspaceDialog" type="button">Close</button>
+      </div>
+      <label for="workspaceSearch">Search full folder paths</label>
+      <input id="workspaceSearch" type="search" placeholder="Filter folders…" autocomplete="off">
+      <button class="secondary" id="pickerAllWorkspaces" type="button">All workspaces on this machine</button>
+      <div class="muted small" id="workspaceResultCount" role="status"></div>
+      <nav class="workspace-list" id="workspaceList" aria-label="Known workspaces"></nav>
+    </dialog>
+    <dialog class="session-dialog" id="sessionDialog" aria-labelledby="sessionDialogTitle">
+      <div class="workspace-dialog-heading">
+        <h2 id="sessionDialogTitle">Session settings</h2>
+        <button class="secondary" id="closeSessionDialog" type="button">Close</button>
+      </div>
+      <p class="muted small" id="sessionDialogHost"></p>
+      <dl id="sessionIdentity" hidden>
+        <dt>Session ID</dt>
+        <dd class="session-id-row">
+          <code id="sessionId"></code>
+          <button class="secondary" id="copySessionId" type="button" aria-label="Copy session ID">Copy</button>
+        </dd>
+        <dd class="muted small" id="sessionIdStatus" role="status"></dd>
+      </dl>
+      <label for="sessionPath">Working directory</label>
+      <div class="path-control">
+        <input id="sessionPath" type="text" placeholder="Type / to browse folders" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sessionPathOptions" aria-describedby="sessionPathStatus sessionPathHelp">
+        <div class="path-popup" id="sessionPathPopup" popover="manual" hidden>
+          <div class="muted small path-status" id="sessionPathStatus" role="status"></div>
+          <div class="path-options" id="sessionPathOptions" role="listbox" aria-label="Folders on selected machine" hidden></div>
+        </div>
+      </div>
+      <p class="muted small" id="sessionPathHelp"></p>
+      <p id="sessionDialogError" class="session-dialog-error" role="alert" hidden></p>
+      <button class="primary" id="applySessionPath" type="button">Use path</button>
+      <div class="button-row" id="sessionActions">
+        <button class="secondary" id="bookmarkThread" type="button" disabled>Save session</button>
+        <button class="secondary" id="renameThread" type="button" disabled>Rename</button>
+        <button class="secondary" id="archiveThread" type="button" disabled hidden>Archive</button>
+      </div>
+    </dialog>
+    <dialog class="image-dialog" id="imageDialog">
+      <button class="image-dialog-close" id="closeImageDialog" type="button" aria-label="Close image">×</button>
+      <img id="expandedImage" alt="">
+      <div class="image-dialog-caption" id="imageDialogCaption"></div>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

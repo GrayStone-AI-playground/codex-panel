@@ -1,0 +1,17 @@
+[Unit]
+Description=Thin web panel for Codex App Server
+Wants=codex-managed-app-server.service
+After=network.target codex-managed-app-server.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/code/codex-panel
+Environment=CODEX_PANEL_HOST=127.0.0.1
+Environment=CODEX_PANEL_PORT=3014
+ExecStartPre=/usr/bin/install -d -m 700 %t/codex-hosts
+ExecStart=/usr/bin/node %h/code/codex-panel/server.mjs
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

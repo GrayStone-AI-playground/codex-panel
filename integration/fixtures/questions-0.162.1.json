@@ -1,0 +1,25 @@
+{
+  "fixtureSchemaVersion": 1,
+  "recordedAgainst": {
+    "codexCliVersion": "0.162.1",
+    "appServerVersion": "0.162.1",
+    "protocolVersion": "v2",
+    "createdAt": "2026-10-12"
+  },
+  "source": "Synthetic agentMessage.questions and userMessage.clientId from Codex 0.162.1 generate-ts --experimental ThreadItem and AsyncUserInputQuestion types. Structured-question tool availability is not asserted; the real-daemon experiment separately exercises native questions and legacy async messages.",
+  "acknowledgementOnlyReplay": {
+    "capturedAt": "2026-10-15",
+    "source": "Sanitized Codex 0.162.1 diagnosis: turn/steer acknowledged twice, both answers present only in Panel overlay, absent from full native history. Panel attached after the async question; saved replies had no clientId and no question anchor. Summary placed answers before the question and reopened its form. Replay uses synthetic text and IDs below, not the user's hardware details."
+  },
+  "item": {
+    "id": "async-color-question",
+    "type": "agentMessage",
+    "text": "Which color? Any other detail?",
+    "phase": "commentary",
+    "delivery": "async",
+    "questions": [
+      { "title": "Which color?", "options": ["Blue", "Green"] },
+      { "title": "Any other detail?", "options": null }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+# Import once into central Caddy. In a NEW hostname's site block, use:
+# import panel_shared_oauth panel-backend.example.test:3014 127.0.0.1:4180 %2Fpanel-owner 30m
+# Arguments: Panel upstream, OAuth2 Proxy upstream, URL-encoded allowed group,
+# maximum WebSocket lifetime. The group must contain only this Panel's owner.
+# Keep the existing direct/legacy route during debugging.
+(panel_shared_oauth) {
+	route {
+		vars panel_return_url {scheme}://{http.request.hostport}{uri}
+		header Cache-Control "no-store"
+
+		# Login endpoints only. These never forward to Panel.
+		handle /oauth2/* {
+			reverse_proxy {args[1]} {
+				header_up X-Auth-Request-Redirect {scheme}://{http.request.hostport}/
+			}
+		}
+
+		handle {
+			# Expanded forward_auth: preserve the original request/body while
+			# distinguishing page navigation from API and WebSocket failures.
+			reverse_proxy {args[1]} {
+				method GET
+				rewrite /oauth2/auth?allowed_groups={args[2]}
+				header_up X-Forwarded-Method {method}
+				header_up X-Forwarded-Uri {uri}
+				@allowed status 2xx
+				handle_response @allowed {
+					# Retain all refreshed cookies, including split session cookies.
+					copy_response_headers {
+						include Set-Cookie
+					}
+					reverse_proxy {args[0]} {
+						# Panel needs the external Host for Origin checks, but has
+						# no use for SSO cookies, bearer tokens, or identity headers.
+						header_up -Cookie
+						header_up -Authorization
+						header_up -X-Auth-Request-*
+						header_up -X-Forwarded-User
+						header_up -X-Forwarded-Email
+						stream_timeout {args[3]}
+					}
+				}
+				@unauthenticated status 401
+				handle_response @unauthenticated {
+					@page {
+						method GET
+						path / /index.html /tui /tui/ /manage /manage/
+					}
+					handle @page {
+						reverse_proxy {args[1]} {
+							method GET
+							rewrite /oauth2/sign_in
+							header_up X-Auth-Request-Redirect {vars.panel_return_url}
+						}
+					}
+					handle {
+						respond "Sign-in required" 401
+					}
+				}
+				@forbidden status 403
+				handle_response @forbidden {
+					respond "This account cannot access Panel." 403
+				}
+			}
+		}
+	}
+}

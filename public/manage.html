@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage · Codex Panel</title>
+    <link rel="stylesheet" href="/manage.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">C</span><span>Codex Panel</span></a>
+      <a class="back" href="/">Back to sessions</a>
+    </header>
+
+    <main>
+      <div class="page-heading">
+        <div>
+          <h1>Manage</h1>
+          <p>App Server health, recovery, and one-time setup for another machine.</p>
+        </div>
+        <span class="connection" id="panelConnection"><span class="status-dot"></span> Connecting</span>
+      </div>
+
+      <section class="card">
+        <div class="section-heading">
+          <div>
+            <h2>Machines</h2>
+            <p>Socket hosts appear here automatically. No Panel restart is needed.</p>
+          </div>
+          <button class="secondary" id="refreshStatus" type="button">Refresh</button>
+        </div>
+        <div class="host-list" id="hostList"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-heading"><div><h2>Disk &amp; image uploads</h2><p>Originals expire after 30 days. New uploads rotate out the oldest eligible originals at the 5 GB cap. Pending/running prompts are protected.</p></div></div>
+        <div id="panelDisk" class="storage-row">Checking Panel host disk…</div>
+        <div id="uploadStorage"></div>
+        <p class="muted">Upload totals include space reserved for transfers. Codex session history and workspace copies are separate and are never deleted by upload cleanup. Offline hosts are checked when they reconnect.</p>
+      </section>
+
+      <section class="card" id="localControls" hidden>
+        <div class="section-heading">
+          <div>
+            <h2>Local App Server</h2>
+            <p id="codexVersion">Checking the installed Codex version…</p>
+          </div>
+          <span class="status-dot large" id="daemonDot"></span>
+        </div>
+        <div class="actions">
+          <button class="primary" id="updateCodex" type="button">Check &amp; update Codex</button>
+          <button class="warning" id="restartCodex" type="button">Restart App Server</button>
+        </div>
+        <div class="result" id="actionResult" hidden></div>
+      </section>
+
+      <section class="card setup">
+        <div class="section-heading">
+          <div>
+            <h2>Add another machine</h2>
+            <p>The other machine opens one outbound SSH tunnel. This Panel never SSHes into it.</p>
+            <p>Image uploads also need Python 3 on that machine and a Codex version with streaming <code>command/exec</code> support (tested with 0.160.1). The Panel runs its fixed storage helper through the existing App Server socket; no extra service is installed.</p>
+          </div>
+        </div>
+
+        <div class="fields">
+          <label>Panel SSH address <input id="panelAddress" autocomplete="off"></label>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <h3>Start the daemon on the other machine</h3>
+            <pre id="daemonCommand"></pre>
+            <button class="copy" data-copy="daemonCommand" type="button">Copy</button>
+          </li>
+          <li>
+            <h3>Try the tunnel</h3>
+            <p>Run this on the other machine. Its short hostname becomes the machine name. Ctrl+C stops the test.</p>
+            <pre id="tunnelCommand"></pre>
+            <button class="copy" data-copy="tunnelCommand" type="button">Copy</button>
+          </li>
+          <li>
+            <h3>Keep the daemon running in your working directory</h3>
+            <p>Create <code>~/.config/systemd/user/</code> if needed. Save this as <code>codex-managed-app-server.service</code> in that directory on the other machine.</p>
+            <p>Change <code>WorkingDirectory</code> to the existing folder where you want the daemon to start. <code>%h</code> means that remote user’s home directory. Use an absolute path (quote it if it contains spaces), not <code>$HOME</code> or <code>~</code>. This sets the daemon’s startup directory; it does not move existing sessions.</p>
+            <p>Run <code>command -v codex</code> there and adjust all three Codex command paths if needed. Add any extra tool directories to <code>Environment=PATH</code>; systemd does not load your shell startup files.</p>
+            <pre id="daemonUnitText"></pre>
+            <button class="copy" data-copy="daemonUnitText" type="button">Copy</button>
+            <p>First enabling this service stops a manually started daemon and starts it under systemd in the chosen directory. Finish active turns first. If the daemon is already managed by a service, keep that service and use its name in the tunnel’s <code>Wants</code> and <code>After</code> lines instead of installing another one.</p>
+          </li>
+          <li>
+            <h3>Keep the tunnel running and start its daemon</h3>
+            <p>Save this as <code>~/.config/systemd/user/codex-panel-tunnel.service</code> on the other machine.</p>
+            <p>The dependency starts the daemon before SSH. Separate services let the tunnel reconnect without restarting Codex, and let systemd restart the daemon after a crash.</p>
+            <pre id="unitText"></pre>
+            <button class="copy" data-copy="unitText" type="button">Copy</button>
+            <p>Stop the manual test tunnel with Ctrl+C first. Ensure SSH key login works without a password prompt, then enable both services (substitute your existing daemon service name if different):</p>
+            <pre id="enableCommand"></pre>
+            <button class="copy" data-copy="enableCommand" type="button">Copy</button>
+            <p>If you changed an already-running daemon unit’s working directory, apply it with <code>systemctl --user restart codex-managed-app-server.service</code> after active turns finish.</p>
+            <p>To start these user services after reboot without logging in, run once on the other machine:</p>
+            <pre>sudo loginctl enable-linger "$USER"</pre>
+          </li>
+        </ol>
+        <div class="setup-note" id="setupNote"></div>
+      </section>
+    </main>
+    <script type="module" src="/manage.js"></script>
+  </body>
+</html>

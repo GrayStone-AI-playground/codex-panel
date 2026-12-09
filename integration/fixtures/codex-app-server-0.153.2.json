@@ -1,0 +1,288 @@
+{
+  "fixtureSchemaVersion": 1,
+  "recordedAgainst": {
+    "codexCliVersion": "0.153.2",
+    "appServerVersion": "0.153.2",
+    "protocolVersion": "v2",
+    "createdAt": "2026-09-04"
+  },
+  "source": "Synthetic replies and notifications shaped from Codex App Server 0.153.2. No model is called.",
+  "uploadProtocol": {
+    "appServerVersion": "0.160.1",
+    "createdAt": "2026-10-06",
+    "source": "Streaming command/exec, command/exec/write and outputDelta shapes from generated 0.160.1 v2 types. Fixed Python store runs under isolated fixture HOME; localImage paths refer to real fixture files. No model calls."
+  },
+  "archiveVerification": {
+    "appServerVersion": "0.153.4",
+    "verifiedAt": "2026-09-17",
+    "source": "Synthetic thread/archive, thread/unarchive and archived thread/list replies; checked against installed generated v2 types and official App Server docs. No real sessions archived."
+  },
+  "imageDisplay": {
+    "appServerVersion": "0.153.4",
+    "verifiedAt": "2026-09-17",
+    "source": "Synthetic image bytes; Markdown image syntax reproduced from a real summary history response.",
+    "path": "/fixture/normal session/photo (1).png",
+    "text": "Here is the photo: ![Normal session photo](</fixture/normal session/photo (1).png>)"
+  },
+  "linkNavigation": {
+    "appServerVersion": "0.153.4",
+    "source": "Synthetic agent Markdown text. Browser test intercepts the external URL; no network or model request.",
+    "text": "[External guide](https://docs.example.test/guide) and [Other external](//docs.example.test/other). [Panel home](/) and [In-page anchor](#example).",
+    "url": "https://docs.example.test/guide"
+  },
+  "steerTimeline": {
+    "appServerVersion": "0.153.2",
+    "addedAt": "2026-09-21",
+    "source": "Synthetic item and steer reply timing using this fixture's v2 shapes; covers missing, early and late native user-message notifications.",
+    "before": { "id": "timeline-before", "type": "agentMessage", "text": "Progress before the steer" },
+    "after": { "id": "timeline-after", "type": "agentMessage", "text": "Response after the steer" },
+    "nativeId": "timeline-native-steer",
+    "earlierToolId": "timeline-earlier-tool"
+  },
+  "workspaceCatalog": { "count": 120, "pathPrefix": "/fixture/catalog/team-", "folderName": "project" },
+  "imagePrompt": {
+    "name": "prompt-image.png",
+    "initialText": "Start image work",
+    "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII="
+  },
+  "initializeResult": {
+    "userAgent": "codex_app_server/0.153.2"
+  },
+  "models": [
+    {
+      "id": "fixture-model",
+      "model": "fixture-model",
+      "displayName": "Fixture model",
+      "description": "No-token browser test model",
+      "defaultReasoningEffort": "medium",
+      "supportedReasoningEfforts": [
+        { "reasoningEffort": "medium", "description": "Fixture effort" }
+      ]
+    }
+  ],
+  "hosts": [
+    {
+      "id": "fixture-local",
+      "label": "fixture-local",
+      "defaultCwd": "/fixture/workspace",
+      "thread": {
+        "id": "019d0000-0000-7000-8000-000000000001",
+        "name": "Fixture active session",
+        "preview": "Newest prompt kept in order",
+        "cwd": "/fixture/workspace",
+        "createdAt": 1788490800,
+        "updatedAt": 1788491100,
+        "status": { "type": "active" }
+      },
+      "otherWorkspaceThreads": [
+        {
+          "id": "019d0000-0000-7000-8000-000000000003",
+          "name": "Fixture other workspace session",
+          "preview": "Must be hidden by workspace filtering",
+          "cwd": "/fixture/other-workspace",
+          "createdAt": 1788490200,
+          "updatedAt": 1788490400,
+          "status": { "type": "idle" },
+          "historyNewestFirst": [
+            {
+              "id": "019d0000-0000-7000-8000-000000000106",
+              "status": "completed",
+              "items": [
+                {
+                  "id": "019d0000-0000-7000-8000-000000000206",
+                  "type": "userMessage",
+                  "content": [
+                    { "type": "text", "text": "Other workspace fixture prompt" }
+                  ]
+                },
+                {
+                  "id": "019d0000-0000-7000-8000-000000000307",
+                  "type": "agentMessage",
+                  "text": "Other workspace fixture answer"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "history": {
+        "initialNewestFirst": [
+          {
+            "id": "019d0000-0000-7000-8000-000000000102",
+            "status": "inProgress",
+            "items": [
+              {
+                "id": "019d0000-0000-7000-8000-000000000202",
+                "type": "userMessage",
+                "content": [
+                  { "type": "text", "text": "Newest fixture prompt" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "019d0000-0000-7000-8000-000000000101",
+            "status": "completed",
+            "items": [
+              {
+                "id": "019d0000-0000-7000-8000-000000000201",
+                "type": "userMessage",
+                "content": [
+                  { "type": "text", "text": "Old cached prompt that must disappear" }
+                ]
+              },
+              {
+                "id": "019d0000-0000-7000-8000-000000000301",
+                "type": "agentMessage",
+                "text": "Old cached answer"
+              }
+            ]
+          }
+        ],
+        "completedNewestFirst": [
+          {
+            "id": "019d0000-0000-7000-8000-000000000102",
+            "status": "completed",
+            "items": [
+              {
+                "id": "019d0000-0000-7000-8000-000000000202",
+                "type": "userMessage",
+                "content": [
+                  { "type": "text", "text": "Newest fixture prompt" }
+                ]
+              },
+              {
+                "id": "019d0000-0000-7000-8000-000000000302",
+                "type": "agentMessage",
+                "text": "Fixture turn finished"
+              }
+            ]
+          },
+          {
+            "id": "019d0000-0000-7000-8000-000000000103",
+            "status": "completed",
+            "items": [
+              {
+                "id": "019d0000-0000-7000-8000-000000000203",
+                "type": "userMessage",
+                "content": [
+                  { "type": "text", "text": "Recent persisted prompt" }
+                ]
+              },
+              {
+                "id": "019d0000-0000-7000-8000-000000000303",
+                "type": "agentMessage",
+                "text": "Recent persisted answer"
+              }
+            ]
+          }
+        ]
+      },
+      "liveTurn": {
+        "turnId": "019d0000-0000-7000-8000-000000000102",
+        "steer": {
+          "text": "Use the accepted fixture steer"
+        },
+        "command": {
+          "id": "019d0000-0000-7000-8000-000000000402",
+          "type": "commandExecution",
+          "command": "printf fixture-output",
+          "cwd": "/fixture/workspace",
+          "status": "completed",
+          "exitCode": 0,
+          "aggregatedOutput": "fixture output line 1\nfixture output line 2\nfixture output line 3\nfixture output line 4\nfixture output line 5\n"
+        },
+        "commandOutputChunks": [
+          "fixture output line 1\nfixture output line 2\n",
+          "fixture output line 3\nfixture output line 4\nfixture output line 5\n"
+        ],
+        "agentMessage": {
+          "id": "019d0000-0000-7000-8000-000000000302",
+          "type": "agentMessage",
+          "text": "Fixture turn finished"
+        }
+      },
+      "newTurn": {
+        "turnId": "019d0000-0000-7000-8000-000000000105",
+        "text": "Prompt sent through the real browser composer",
+        "userMessage": {
+          "id": "019d0000-0000-7000-8000-000000000205",
+          "type": "userMessage",
+          "content": [
+            { "type": "text", "text": "Prompt sent through the real browser composer" }
+          ]
+        },
+        "agentMessage": {
+          "id": "019d0000-0000-7000-8000-000000000305",
+          "type": "agentMessage",
+          "text": "Browser-submitted fixture turn finished"
+        },
+        "imageMessage": {
+          "id": "019d0000-0000-7000-8000-000000000306",
+          "type": "agentMessage",
+          "text": "Open [fixture-panel.png](/fixture/workspace/fixture-panel.png)"
+        },
+        "image": {
+          "path": "/fixture/workspace/fixture-panel.png",
+          "dataBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+        }
+      }
+    },
+    {
+      "id": "fixture-remote",
+      "label": "fixture-remote",
+      "defaultCwd": "/fixture/remote",
+      "thread": {
+        "id": "019d0000-0000-7000-8000-000000000002",
+        "name": "Fixture remote session",
+        "preview": "Second fake host",
+        "cwd": "/fixture/remote",
+        "createdAt": 1788490000,
+        "updatedAt": 1788490300,
+        "status": { "type": "idle" }
+      },
+      "history": {
+        "initialNewestFirst": [
+          {
+            "id": "019d0000-0000-7000-8000-000000000104",
+            "status": "completed",
+            "items": [
+              {
+                "id": "019d0000-0000-7000-8000-000000000204",
+                "type": "userMessage",
+                "content": [
+                  { "type": "text", "text": "Remote fixture prompt" }
+                ]
+              },
+              {
+                "id": "019d0000-0000-7000-8000-000000000304",
+                "type": "agentMessage",
+                "text": "Remote fixture answer"
+              }
+            ]
+          }
+        ],
+        "completedNewestFirst": [
+          {
+            "id": "019d0000-0000-7000-8000-000000000104",
+            "status": "completed",
+            "items": [
+              {
+                "id": "019d0000-0000-7000-8000-000000000204",
+                "type": "userMessage",
+                "content": [
+                  { "type": "text", "text": "Remote fixture prompt" }
+                ]
+              },
+              {
+                "id": "019d0000-0000-7000-8000-000000000304",
+                "type": "agentMessage",
+                "text": "Remote fixture answer"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

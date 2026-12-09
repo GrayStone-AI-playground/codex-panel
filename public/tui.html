@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Codex TUI Panel</title>
+    <link rel="stylesheet" href="/vendor/xterm.css">
+    <link rel="stylesheet" href="/tui.css">
+  </head>
+  <body>
+    <div class="tui-shell">
+      <aside class="sidebar" id="sidebar">
+        <header class="brand-row">
+          <div>
+            <div class="brand">Codex</div>
+            <div class="muted small">official TUI · browser shell</div>
+          </div>
+          <button class="icon-button mobile-only" id="closeSidebar" type="button" aria-label="Close sidebar">×</button>
+        </header>
+
+        <a class="view-link" href="/">Open HTML view</a>
+
+        <label class="field-label" for="hostSelect">Host</label>
+        <div class="host-row">
+          <select id="hostSelect" aria-label="Codex host"></select>
+          <span class="status-dot" id="hostDot" aria-hidden="true"></span>
+        </div>
+        <div class="muted small" id="hostStatus">Connecting…</div>
+
+        <label class="field-label" for="workspaceInput">Workspace</label>
+        <div class="workspace-row">
+          <input id="workspaceInput" list="workspaceOptions" placeholder="Type a folder path" aria-label="Workspace folder">
+          <datalist id="workspaceOptions"></datalist>
+          <button class="secondary" id="openWorkspace" type="button">Open</button>
+        </div>
+        <div class="muted small" id="workspaceStatus">Choose a workspace folder.</div>
+
+        <button class="primary full" id="newThread" type="button">New TUI thread</button>
+
+        <div class="thread-tools">
+          <input id="threadSearch" type="search" placeholder="Search all sessions" aria-label="Search all sessions">
+          <button class="icon-button" id="refreshThreads" type="button" title="Refresh threads" aria-label="Refresh threads">↻</button>
+        </div>
+        <nav class="thread-list" id="threadList" aria-label="All host sessions"></nav>
+      </aside>
+
+      <main class="terminal-main" id="terminalMain">
+        <button class="menu-button mobile-only" id="openSidebar" type="button" aria-label="Open sidebar">☰</button>
+        <div class="terminal-frame" id="terminal" aria-label="Codex terminal"></div>
+        <div class="mobile-keybar mobile-only" id="mobileKeybar" aria-label="Terminal keys" hidden>
+          <button type="button" data-terminal-key="escape">Esc</button>
+          <button type="button" data-terminal-key="tab">Tab</button>
+          <button type="button" data-terminal-modifier="alt" aria-pressed="false">Alt</button>
+          <button type="button" data-terminal-key="backspace" aria-label="Backspace">⌫</button>
+          <button type="button" data-terminal-key="left" aria-label="Left arrow">←</button>
+          <button type="button" data-terminal-key="up" aria-label="Up arrow">↑</button>
+          <button type="button" data-terminal-key="down" aria-label="Down arrow">↓</button>
+          <button type="button" data-terminal-key="right" aria-label="Right arrow">→</button>
+          <button type="button" data-terminal-key="control-c">Ctrl-C</button>
+        </div>
+        <div class="terminal-message" id="terminalMessage">
+          <div>
+            <p class="message-title">Pick a thread or start a new one.</p>
+            <p class="muted">The chat area is rendered by the installed Codex TUI.</p>
+            <button class="secondary" id="restartTerminal" type="button" hidden>Reconnect TUI</button>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/tui.js"></script>
+  </body>
+</html>

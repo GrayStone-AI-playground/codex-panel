@@ -1,0 +1,30 @@
+{
+  "fixtureSchemaVersion": 1,
+  "recordedAgainst": {
+    "codexCliVersion": "0.163.0",
+    "appServerVersion": "0.163.0",
+    "protocolVersion": "v2",
+    "createdAt": "2026-10-17"
+  },
+  "source": "Synthetic Responses SSE replies for isolated real Codex 0.163.0. Response schema checked against generate-ts: answers map permits an empty map. Dismissal experiment verifies native resolution and model-visible empty answers, without external model calls. Previous 0.162.1 fixture retained.",
+  "model": "gpt-5.4",
+  "questionTool": {
+    "name": "request_user_input",
+    "arguments": {
+      "questions": [{
+        "id": "color", "header": "Color", "question": "Which color?",
+        "options": [
+          { "label": "Blue", "description": "Blue option" },
+          { "label": "Green", "description": "Green option" }
+        ]
+      }]
+    }
+  },
+  "asyncTool": {
+    "name": "send_message_to_user_async",
+    "arguments": { "message": "Which color? I will continue while you answer." }
+  },
+  "answer": { "answers": { "color": { "answers": ["Blue"] } } },
+  "replyText": "> Which color?\n\nBlue",
+  "finalText": "The synthetic model has finished."
+}

@@ -1,0 +1,9 @@
+{
+  "recordedAgainst": { "codexCliVersion": "0.155.1", "appServerVersion": "0.155.1", "protocolVersion": "v2", "createdAt": "2026-09-22" },
+  "source": "Sanitized replay of local live-browser observations: streaming msg_/UUID message IDs become item-N in thread/turns/list; summary contains only the first user and latest agent message, omitting steers and intermediate commentary. Text and IDs below are synthetic replacements. No model is called by this replay.",
+  "before": { "id": "msg_before", "type": "agentMessage", "phase": "commentary", "text": "I will run a command before taking the steer." },
+  "after": { "id": "msg_after", "type": "agentMessage", "phase": "commentary", "text": "The steer was taken. I will run another command." },
+  "nativeSteerId": "019f0000-0000-7000-8000-000000000001",
+  "summaryUserId": "item-1",
+  "summaryAgentId": "item-4"
+}
