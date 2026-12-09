@@ -4,6 +4,37 @@ A small browser client for one or more persistent Codex App Servers.
 
 The browser connects only to this panel. The panel keeps the App Server JSON-RPC connections and forwards live thread events. Codex remains responsible for sessions, models, reasoning settings, permissions, tools, and execution.
 
+## Access and multi-host design
+
+One machine runs Panel. Each connected machine runs its own managed Codex App
+Server, under that machine's Codex user. The connections work as follows:
+
+| Who initiates the connection | Connects to | Purpose |
+| --- | --- | --- |
+| Your browser | The authentication gateway in front of Panel | HTTPS and WebSocket access to the UI, API and live events. |
+| The gateway | The Panel web service | Forwards authenticated browser traffic. |
+| Each remote host's SSH client | The SSH server on the Panel host | Maintains an outbound SSH connection that reverse-forwards its App Server Unix socket. |
+| The Panel backend | A local or forwarded Unix socket on the Panel host | Uses `codex app-server proxy` to exchange requests and events with the selected App Server. |
+
+**The remote host initiates SSH; Panel sends Codex requests back through that
+existing tunnel.** Panel does not open an SSH connection to the remote host.
+Remote hosts need outbound SSH access to the Panel host, but no inbound SSH or
+public App Server port. Each remote keeps its SSH private key and Codex
+authentication locally. The browser needs access only to the Panel origin, not
+to any remote machine.
+
+The Panel host can also run its own App Server, reached through its local Unix
+socket without a tunnel. Sessions, files and command execution belong to the
+selected machine; the remote machines do not need to connect to one another.
+
+Panel is for one trusted user's environments. It has no built-in login, separate
+web user accounts or per-host access rules: anyone admitted to an instance can
+use its connected hosts, subject to each Codex session's permissions. For access
+from other machines, put authentication at the gateway and restrict the Panel
+backend port to that gateway. Local use can connect directly to Panel's loopback
+address. See [the setup instructions](#remote-host-design) and
+[the gateway guide](deploy/shared-oauth.md).
+
 ## Design boundary
 
 Panel owns browser navigation, drafts, bookmarks, message rendering and attachment
